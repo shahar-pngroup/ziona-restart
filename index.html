@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width">
+  <title>ציונה</title>
+  <style>
+    body { display:flex; justify-content:center; align-items:center; 
+           height:100vh; background:#1a1a2e; margin:0; }
+    button { background:#6c63ff; color:white; border:none; 
+             border-radius:20px; padding:30px 50px; font-size:24px; 
+             cursor:pointer; box-shadow:0 4px 20px rgba(108,99,255,0.5); }
+    #msg { color:white; margin-top:20px; font-size:18px; text-align:center; }
+  </style>
+</head>
+<body>
+  <div>
+    <button onclick="restart()">🤖 הפעל ציונה מחדש</button>
+    <div id="msg"></div>
+  </div>
+  <script>
+    function restart() {
+      document.getElementById('msg').innerText = '⏳ מפעיל...';
+      fetch('https://hook.eu1.make.com/qsz2bqzgac48faqiimbw1uhyctjanzvi')
+        .then(() => document.getElementById('msg').innerText = '✅ ציונה הופעלה!')
+        .catch(() => document.getElementById('msg').innerText = '❌ שגיאה');
+    }
+  </script>
+</body>
+</html>
